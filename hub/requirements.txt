@@ -1,0 +1,16 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+python-multipart==0.0.9
+scikit-learn
+pillow
+numpy
+python-dotenv==1.0.1
+jinja2
+httpx
+langchain==0.3.26
+langchain-community==0.3.26
+langchain-google-genai==2.0.10
+langchain-pinecone==0.2.0
+sentence-transformers==3.3.1
+pypdf==5.1.0
+tensorflow

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MediAI Hub{% endblock %}</title>
+  <meta name="description" content="{% block description %}MediAI Hub — Unified Medical AI Platform for disease prediction and health insights powered by machine learning.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <span class="logo-icon">🏥</span>
+    <span class="logo-gradient">MediAI Hub</span>
+  </a>
+  <div class="nav-links">
+    <a href="/diabetes" id="nav-diabetes">Diabetes</a>
+    <a href="/heart"    id="nav-heart">Heart</a>
+    <a href="/pneumonia" id="nav-pneumonia">Pneumonia</a>
+    <a href="/calorie"  id="nav-calorie">Calories</a>
+    <a href="/chatbot"  id="nav-chatbot" class="nav-cta">AI Chatbot</a>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+  <p>Built with ❤️ by Yash Gupta &nbsp;·&nbsp;
+     <a href="/">MediAI Hub</a> &nbsp;·&nbsp;
+     Powered by FastAPI, scikit-learn, TensorFlow &amp; Gemini
+  </p>
+</footer>
+
+<script src="/static/app.js"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

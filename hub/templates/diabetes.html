@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Diabetes Prediction — MediAI Hub{% endblock %}
+{% block description %}Predict diabetes risk using 8 clinical parameters with our machine learning model.{% endblock %}
+
+{% block extra_head %}
+<style> :root { --page-accent: #00d4ff; } </style>
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-hero">
+    <div class="page-hero-icon">🩸</div>
+    <h1 class="page-title">Diabetes Prediction</h1>
+    <p class="page-sub">Enter the patient's clinical measurements to assess diabetes risk using our ML model.</p>
+  </div>
+
+  <div class="form-card" style="padding-bottom:1rem;">
+    <form id="diabetes-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="d-preg">Number of Pregnancies</label>
+          <input id="d-preg" type="number" name="Pregnancies" min="0" max="20" placeholder="e.g. 2" required>
+        </div>
+        <div class="form-group">
+          <label for="d-gluc">Glucose Level (mg/dL)</label>
+          <input id="d-gluc" type="number" name="Glucose" min="0" max="300" placeholder="e.g. 120" required>
+        </div>
+        <div class="form-group">
+          <label for="d-bp">Blood Pressure (mm Hg)</label>
+          <input id="d-bp" type="number" name="BloodPressure" min="0" max="200" placeholder="e.g. 72" required>
+        </div>
+        <div class="form-group">
+          <label for="d-skin">Skin Thickness (mm)</label>
+          <input id="d-skin" type="number" name="SkinThickness" min="0" max="100" placeholder="e.g. 20" required>
+        </div>
+        <div class="form-group">
+          <label for="d-ins">Insulin Level (μU/mL)</label>
+          <input id="d-ins" type="number" name="Insulin" min="0" max="900" placeholder="e.g. 80" required>
+        </div>
+        <div class="form-group">
+          <label for="d-bmi">BMI (kg/m²)</label>
+          <input id="d-bmi" type="number" name="BMI" step="0.1" min="0" max="70" placeholder="e.g. 23.5" required>
+        </div>
+        <div class="form-group">
+          <label for="d-dpf">Diabetes Pedigree Function</label>
+          <input id="d-dpf" type="number" name="DiabetesPedigreeFunction" step="0.001" min="0" max="3" placeholder="e.g. 0.627" required>
+        </div>
+        <div class="form-group">
+          <label for="d-age">Age (years)</label>
+          <input id="d-age" type="number" name="Age" min="1" max="120" placeholder="e.g. 35" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-predict" id="diabetes-btn">
+        <span>Run Prediction</span>
+        <div class="spinner" id="d-spinner"></div>
+        <span>🩸</span>
+      </button>
+    </form>
+  </div>
+
+  <div id="result-box" class="result-box">
+    <div id="result-icon" class="result-icon"></div>
+    <div id="result-text" class="result-text"></div>
+    <div id="result-sub"  class="result-sub"></div>
+  </div>
+
+  <div style="text-align:center;padding:1rem 0 3rem;color:var(--text-muted);font-size:0.78rem;">
+    ⚠️ This tool is for educational purposes only. Always consult a licensed physician.
+  </div>
+</div>
+{% endblock %}

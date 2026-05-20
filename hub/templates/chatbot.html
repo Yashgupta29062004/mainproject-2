@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}AI Medical Chatbot — MediAI Hub{% endblock %}
+{% block description %}Ask medical questions to our Gen AI chatbot powered by Gemini and RAG with Pinecone vector search.{% endblock %}
+
+{% block extra_head %}
+<style> :root { --page-accent: #00f5a0; } </style>
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-hero">
+    <div class="page-hero-icon">🤖</div>
+    <h1 class="page-title">Gen AI Medical Chatbot</h1>
+    <p class="page-sub">Ask anything medical. Powered by Gemini 2.5 Flash + LangChain RAG with Pinecone vector search over medical literature.</p>
+  </div>
+
+  <div class="chat-container">
+
+    {% if chatbot_available %}
+    <!-- Tech Stack Pills -->
+    <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.25rem;">
+      {% for tag in ["Gemini 2.5 Flash", "LangChain RAG", "Pinecone VectorDB", "sentence-transformers"] %}
+      <span style="font-size:0.72rem;color:var(--green);background:rgba(0,245,160,0.08);border:1px solid rgba(0,245,160,0.2);padding:0.25rem 0.7rem;border-radius:99px;">{{ tag }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="chat-window">
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome message -->
+        <div class="message bot">
+          <div class="message-avatar">🏥</div>
+          <div class="message-bubble">
+            👋 Hello! I'm your <strong>AI Medical Assistant</strong>.<br><br>
+            I can answer questions about symptoms, medications, diseases, preventive care, and general health topics. I use a RAG pipeline over medical literature to give you accurate, source-grounded responses.<br><br>
+            <em>Remember: I'm an AI assistant, not a doctor. Always consult a healthcare professional for medical advice.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-bar">
+        <textarea
+          id="chat-input"
+          class="chat-input"
+          rows="1"
+          placeholder="Ask a medical question... (Enter to send)"
+        ></textarea>
+        <button id="send-btn" class="btn-send" title="Send">➤</button>
+      </div>
+    </div>
+
+    <!-- Suggested Questions -->
+    <div style="margin-top:1.25rem;">
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.6rem;text-align:center;">Try asking:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;">
+        {% for q in [
+          "What are the symptoms of diabetes?",
+          "How can I lower my blood pressure naturally?",
+          "What causes chest pain?",
+          "Explain pneumonia and its treatment",
+          "What is BMI and why does it matter?"
+        ] %}
+        <button
+          onclick="document.getElementById('chat-input').value='{{ q }}'; document.getElementById('send-btn').click();"
+          style="background:var(--surface);border:1px solid var(--border);color:var(--text-muted);font-size:0.78rem;padding:0.4rem 0.9rem;border-radius:99px;cursor:pointer;transition:all 0.2s;font-family:Inter,sans-serif;"
+          onmouseover="this.style.color='var(--text)';this.style.borderColor='var(--border-hover)';"
+          onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border)';"
+        >{{ q }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% else %}
+    <!-- Chatbot unavailable -->
+    <div class="chat-window">
+      <div class="chat-notice">
+        <div class="warn">⚠️</div>
+        <strong style="color:var(--text);font-size:1rem;">Chatbot Not Available</strong>
+        <p style="margin-top:0.75rem;line-height:1.7;">
+          The AI chatbot requires API keys to function.<br>
+          Please set the following in <code style="color:var(--green);">gen-ai-medical/.env</code>:
+        </p>
+        <pre style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem auto;max-width:320px;text-align:left;font-size:0.82rem;color:var(--green);">PINECONE_API_KEY=your_key_here
+GEMINI_API_KEY=your_key_here</pre>
+        <p style="font-size:0.82rem;color:var(--text-muted);">Then restart the server with <code>python app.py</code></p>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

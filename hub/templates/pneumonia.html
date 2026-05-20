@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Pneumonia Detection — MediAI Hub{% endblock %}
+{% block description %}Upload a chest X-ray image to detect pneumonia using our CNN deep learning model.{% endblock %}
+
+{% block extra_head %}
+<style> :root { --page-accent: #bf5fff; } </style>
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-hero">
+    <div class="page-hero-icon">🫁</div>
+    <h1 class="page-title">Pneumonia Detection</h1>
+    <p class="page-sub">Upload a chest X-ray (JPEG/PNG) and our convolutional neural network will diagnose pneumonia with confidence scoring.</p>
+  </div>
+
+  {% if not model_available %}
+  <div style="max-width:680px;margin:0 auto 2rem;padding:1.25rem 1.5rem;background:rgba(255,159,67,0.08);border:1px solid rgba(255,159,67,0.3);border-radius:var(--radius);text-align:center;color:#ff9f43;font-size:0.88rem;">
+    ⚠️ <strong>Pneumonia model could not be loaded.</strong> Ensure <code>model12 (1).pkl</code> is in the project root and TensorFlow is installed.
+  </div>
+  {% endif %}
+
+  <div class="form-card">
+    <form id="pneumonia-form">
+      <div id="upload-zone" class="upload-zone" style="margin-bottom:1.5rem;">
+        <input type="file" id="xray-file" name="file" accept="image/*" required>
+        <div class="upload-icon">🩻</div>
+        <div class="upload-label">Drop your chest X-ray here</div>
+        <div class="upload-hint">Supports JPEG, PNG — click or drag &amp; drop</div>
+        <img id="preview-img" class="preview-img" alt="X-ray preview">
+      </div>
+
+      <button type="submit" class="btn-predict" id="pneumonia-submit" {% if not model_available %}disabled{% endif %}>
+        <span>Analyse X-Ray</span>
+        <div class="spinner" id="pneumonia-spinner"></div>
+        <span>🫁</span>
+      </button>
+    </form>
+  </div>
+
+  <div id="result-box" class="result-box">
+    <div id="result-icon" class="result-icon"></div>
+    <div id="result-text" class="result-text"></div>
+    <div id="result-sub"  class="result-sub"></div>
+    <div class="confidence-bar" style="max-width:320px;margin:1rem auto 0;">
+      <div class="confidence-fill" id="conf-fill" style="width:0%"></div>
+    </div>
+    <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.4rem;">
+      Confidence: <span id="conf-label">—</span>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:1rem;padding-bottom:3rem;">
+    <div style="max-width:660px;margin:0 auto;">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <div class="section-tag">ℹ️ About the Model</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        {% for item in [
+          ("Architecture","7-layer CNN (Conv2D + BN + MaxPool)"),
+          ("Input","224 × 224 Grayscale X-ray"),
+          ("Dataset","Kaggle Chest X-Ray (PNEUMONIA / NORMAL)"),
+          ("Technique","Data Augmentation + Class-Imbalance Handling"),
+          ("Output","Binary — Pneumonia vs. Normal"),
+          ("Framework","TensorFlow / Keras")
+        ] %}
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;">
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:0.3rem;">{{ item[0] }}</div>
+          <div style="font-size:0.88rem;font-weight:600;">{{ item[1] }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:0 0 2rem;color:var(--text-muted);font-size:0.78rem;">
+    ⚠️ For educational purposes only. Consult a radiologist for clinical diagnosis.
+  </div>
+</div>
+{% endblock %}

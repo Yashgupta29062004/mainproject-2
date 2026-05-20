@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Calorie Burn Predictor — MediAI Hub{% endblock %}
+{% block description %}Predict calories burned during exercise using biometric and activity data.{% endblock %}
+
+{% block extra_head %}
+<style> :root { --page-accent: #ff9f43; } </style>
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-hero">
+    <div class="page-hero-icon">🔥</div>
+    <h1 class="page-title">Calorie Burn Predictor</h1>
+    <p class="page-sub">Enter your biometric and exercise data to estimate how many calories you burned.</p>
+  </div>
+
+  <div class="form-card">
+    <form id="calorie-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="c-gender">Biological Sex</label>
+          <select id="c-gender" name="Gender" required>
+            <option value="" disabled selected>Select</option>
+            <option value="1">Male (1)</option>
+            <option value="0">Female (0)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="c-age">Age (years)</label>
+          <input id="c-age" type="number" name="Age" min="1" max="120" placeholder="e.g. 28" required>
+        </div>
+        <div class="form-group">
+          <label for="c-height">Height (cm)</label>
+          <input id="c-height" type="number" name="Height" step="0.1" min="50" max="250" placeholder="e.g. 175" required>
+        </div>
+        <div class="form-group">
+          <label for="c-weight">Weight (kg)</label>
+          <input id="c-weight" type="number" name="Weight" step="0.1" min="20" max="300" placeholder="e.g. 70" required>
+        </div>
+        <div class="form-group">
+          <label for="c-dur">Exercise Duration (minutes)</label>
+          <input id="c-dur" type="number" name="Duration" step="0.5" min="1" max="300" placeholder="e.g. 45" required>
+        </div>
+        <div class="form-group">
+          <label for="c-hr">Heart Rate (bpm)</label>
+          <input id="c-hr" type="number" name="Heart_Rate" min="40" max="220" placeholder="e.g. 120" required>
+        </div>
+        <div class="form-group">
+          <label for="c-bt">Body Temperature (°C)</label>
+          <input id="c-bt" type="number" name="Body_Temp" step="0.1" min="35" max="42" placeholder="e.g. 37.5" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-predict">
+        <span>Calculate Calories</span>
+        <div class="spinner"></div>
+        <span>🔥</span>
+      </button>
+    </form>
+  </div>
+
+  <div id="calorie-result" class="calorie-result">
+    <div style="font-size:0.78rem;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem;">Estimated Calories Burned</div>
+    <div class="calorie-num" id="calorie-num">0.0</div>
+    <div class="calorie-unit">kcal</div>
+    <div style="margin-top:1.5rem;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:0.75rem;color:var(--text-muted);">Equivalent to</div>
+        <div id="equiv-food" style="font-size:0.95rem;font-weight:600;color:var(--orange);margin-top:0.25rem;">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Extra: show food equivalents
+document.getElementById('calorie-form').addEventListener('submit', () => {
+  setTimeout(() => {
+    const cal = parseFloat(document.getElementById('calorie-num').textContent);
+    if (!cal) return;
+    const foods = [
+      [50,  '🍎 Half an apple'],
+      [100, '🍌 One banana'],
+      [200, '🍞 2 slices of bread'],
+      [300, '🍚 A bowl of rice'],
+      [400, '🍔 Half a burger'],
+      [500, '🍕 2 slices of pizza'],
+      [700, '🍩 3 donuts'],
+    ];
+    const match = foods.reverse().find(([kcal]) => cal >= kcal);
+    document.getElementById('equiv-food').textContent = match
+      ? `≈ ${match[1]} (${match[0]} kcal)`
+      : '🔥 Impressive workout!';
+  }, 1500);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Heart Disease Detection — MediAI Hub{% endblock %}
+{% block description %}Detect heart disease risk using 13 clinical parameters with our ML model.{% endblock %}
+
+{% block extra_head %}
+<style> :root { --page-accent: #ff4d6d; } </style>
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-hero">
+    <div class="page-hero-icon">❤️</div>
+    <h1 class="page-title">Heart Disease Detection</h1>
+    <p class="page-sub">Provide the patient's cardiological measurements to assess coronary artery disease risk.</p>
+  </div>
+
+  <div class="form-card">
+    <form id="heart-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="h-age">Age (years)</label>
+          <input id="h-age" type="number" name="age" min="1" max="120" placeholder="e.g. 52" required>
+        </div>
+        <div class="form-group">
+          <label for="h-sex">Sex (0 = Female, 1 = Male)</label>
+          <select id="h-sex" name="sex" required>
+            <option value="" disabled selected>Select</option>
+            <option value="1">Male (1)</option>
+            <option value="0">Female (0)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="h-cp">Chest Pain Type (0–3)</label>
+          <select id="h-cp" name="cp" required>
+            <option value="" disabled selected>Select type</option>
+            <option value="0">0 — Typical Angina</option>
+            <option value="1">1 — Atypical Angina</option>
+            <option value="2">2 — Non-anginal Pain</option>
+            <option value="3">3 — Asymptomatic</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="h-trestbps">Resting Blood Pressure (mm Hg)</label>
+          <input id="h-trestbps" type="number" name="trestbps" min="50" max="250" placeholder="e.g. 130" required>
+        </div>
+        <div class="form-group">
+          <label for="h-chol">Serum Cholesterol (mg/dL)</label>
+          <input id="h-chol" type="number" name="chol" min="50" max="600" placeholder="e.g. 250" required>
+        </div>
+        <div class="form-group">
+          <label for="h-fbs">Fasting Blood Sugar &gt;120 mg/dL</label>
+          <select id="h-fbs" name="fbs" required>
+            <option value="" disabled selected>Select</option>
+            <option value="1">Yes (1)</option>
+            <option value="0">No (0)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="h-restecg">Resting ECG Results (0–2)</label>
+          <select id="h-restecg" name="restecg" required>
+            <option value="" disabled selected>Select</option>
+            <option value="0">0 — Normal</option>
+            <option value="1">1 — ST-T Wave Abnormality</option>
+            <option value="2">2 — Left Ventricular Hypertrophy</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="h-thalach">Max Heart Rate Achieved (bpm)</label>
+          <input id="h-thalach" type="number" name="thalach" min="50" max="250" placeholder="e.g. 162" required>
+        </div>
+        <div class="form-group">
+          <label for="h-exang">Exercise Induced Angina</label>
+          <select id="h-exang" name="exang" required>
+            <option value="" disabled selected>Select</option>
+            <option value="1">Yes (1)</option>
+            <option value="0">No (0)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="h-oldpeak">ST Depression (Exercise vs. Rest)</label>
+          <input id="h-oldpeak" type="number" name="oldpeak" step="0.1" min="0" max="10" placeholder="e.g. 1.2" required>
+        </div>
+        <div class="form-group">
+          <label for="h-slope">Slope of Peak ST Segment (0–2)</label>
+          <select id="h-slope" name="slope" required>
+            <option value="" disabled selected>Select</option>
+            <option value="0">0 — Upsloping</option>
+            <option value="1">1 — Flat</option>
+            <option value="2">2 — Downsloping</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="h-ca">Major Vessels Coloured (0–4)</label>
+          <input id="h-ca" type="number" name="ca" min="0" max="4" placeholder="e.g. 0" required>
+        </div>
+        <div class="form-group">
+          <label for="h-thal">Thalassemia Type (1–3)</label>
+          <select id="h-thal" name="thal" required>
+            <option value="" disabled selected>Select</option>
+            <option value="1">1 — Normal</option>
+            <option value="2">2 — Fixed Defect</option>
+            <option value="3">3 — Reversible Defect</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-predict">
+        <span>Analyse Heart Health</span>
+        <div class="spinner"></div>
+        <span>❤️</span>
+      </button>
+    </form>
+  </div>
+
+  <div id="result-box" class="result-box">
+    <div id="result-icon" class="result-icon"></div>
+    <div id="result-text" class="result-text"></div>
+    <div id="result-sub"  class="result-sub"></div>
+  </div>
+
+  <div style="text-align:center;padding:1rem 0 3rem;color:var(--text-muted);font-size:0.78rem;">
+    ⚠️ This tool is for educational purposes only. Always consult a licensed physician.
+  </div>
+</div>
+{% endblock %}

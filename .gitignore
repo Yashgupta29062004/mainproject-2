@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment Variables — NEVER commit real keys
+.env
+!.env.example
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Model files (large binaries — download separately, see models/README.md)
+# Small sklearn models (*.sav < 500KB) ARE committed
+# Large model files:
+model12*.pkl
+
+# Logs
+*.log
+nohup.out
+/tmp/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+*.ipynb
+
+# Dist / Build
+dist/
+build/
+*.egg-info/
+
+# Pinecone / LangChain cache
+.langchain.db
+multiple disease system/
+untitled11_(2).py

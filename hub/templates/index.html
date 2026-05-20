@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}MediAI Hub — Unified Medical AI Platform{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>✦</span>
+      <span>All 5 AI Models Active &amp; Ready</span>
+    </div>
+    <h1 class="hero-title">
+      Your Complete<br>
+      <span class="grad">Medical AI</span> Platform
+    </h1>
+    <p class="hero-sub">
+      Powered by machine learning — detect heart disease, diabetes, pneumonia,
+      predict calories burned, and chat with an AI medical assistant,
+      all in one place.
+    </p>
+    <div class="hero-actions">
+      <a href="#tools" class="btn-primary">Explore Tools ↓</a>
+      <a href="/chatbot" class="btn-ghost">🤖 Ask AI Doctor</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" style="background:linear-gradient(135deg,#00d4ff,#00f5a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">5</div>
+        <div class="stat-label">AI Tools</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="background:linear-gradient(135deg,#ff9f43,#ffd60a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">4</div>
+        <div class="stat-label">ML Models</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="background:linear-gradient(135deg,#bf5fff,#ff4d6d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">RAG</div>
+        <div class="stat-label">AI Chatbot</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="background:linear-gradient(135deg,#00f5a0,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">CNN</div>
+        <div class="stat-label">Deep Learning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS GRID -->
+<div id="tools" class="section">
+  <div class="section-header">
+    <div class="section-tag">⚕️ AI Tools</div>
+    <h2 class="section-title">Choose Your Health Tool</h2>
+  </div>
+
+  <div class="tools-grid">
+
+    <!-- Diabetes -->
+    <a href="/diabetes" class="tool-card cyan">
+      <div class="card-glow"></div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="card-icon">🩸</div>
+        <div>
+          <div class="card-title">Diabetes Prediction</div>
+          <div class="card-desc">8-parameter clinical assessment using logistic regression on the PIMA dataset.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>
+          <span class="status-dot {% if not models_status.diabetes %}offline{% endif %}"></span>
+          <span class="card-badge">scikit-learn</span>
+        </span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Heart Disease -->
+    <a href="/heart" class="tool-card red">
+      <div class="card-glow"></div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="card-icon">❤️</div>
+        <div>
+          <div class="card-title">Heart Disease Detection</div>
+          <div class="card-desc">13 clinical features analysed to predict coronary artery disease risk.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>
+          <span class="status-dot {% if not models_status.heart %}offline{% endif %}"></span>
+          <span class="card-badge">scikit-learn</span>
+        </span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Pneumonia -->
+    <a href="/pneumonia" class="tool-card purple">
+      <div class="card-glow"></div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="card-icon">🫁</div>
+        <div>
+          <div class="card-title">Pneumonia Detection</div>
+          <div class="card-desc">Upload a chest X-ray and let our CNN deep learning model diagnose pneumonia.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>
+          <span class="status-dot {% if not models_status.pneumonia %}offline{% endif %}"></span>
+          <span class="card-badge">TensorFlow CNN</span>
+        </span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Calorie Predictor -->
+    <a href="/calorie" class="tool-card orange">
+      <div class="card-glow"></div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="card-icon">🔥</div>
+        <div>
+          <div class="card-title">Calorie Burn Predictor</div>
+          <div class="card-desc">Estimate calories burned during exercise using biometric and activity data.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>
+          <span class="status-dot {% if not models_status.calorie %}offline{% endif %}"></span>
+          <span class="card-badge">FastAPI + ML</span>
+        </span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- AI Chatbot -->
+    <a href="/chatbot" class="tool-card green" style="grid-column: 1 / -1; max-width: 660px; margin: 0 auto; width: 100%;">
+      <div class="card-glow"></div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="card-icon">🤖</div>
+        <div>
+          <div class="card-title">Gen AI Medical Chatbot</div>
+          <div class="card-desc">
+            Ask any medical question. Powered by Gemini 2.5 Flash + LangChain RAG pipeline
+            with a Pinecone vector database of medical literature.
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>
+          <span class="status-dot {% if not models_status.chatbot %}offline{% endif %}"></span>
+          <span class="card-badge">Gemini + RAG + Pinecone</span>
+        </span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<div class="section" style="padding-top:1rem;">
+  <div class="section-header">
+    <div class="section-tag">🛠️ Built With</div>
+    <h2 class="section-title">Technology Stack</h2>
+  </div>
+  <div class="tech-grid">
+    {% for t in ["FastAPI","scikit-learn","TensorFlow","Keras","LangChain","Gemini 2.5 Flash","Pinecone","Python","Streamlit","NumPy","Pillow","Uvicorn","Jinja2","sentence-transformers"] %}
+    <span class="tech-badge">{{ t }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
